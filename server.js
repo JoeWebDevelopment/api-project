@@ -15,8 +15,12 @@ const rappers = {
         'name': "Marshall Matthers",
         'age': 45,
         'birthLocation': 'Detroit, Michigan'
+    },
+    'unkown':{
+        'age': "unknown, rapper searched not found in api please try again",
+        'birthName': "unknown, rapper searched not found in api please try again",
+        'birthLocation': "unknown, rapper searched not found in api please try again"
     }
-
 }
 
 app.get('/' , (request,response)=>{
@@ -27,6 +31,11 @@ app.get('/' , (request,response)=>{
 
 app.get('/api/:name', (request, response)=>{
     const rapperName = request.params.name.toLocaleLowerCase()
+    if( rappers[rapperName]){
+        response.json(rappers[rapperName])
+    } else{
+        response.json(rappers[unknown])
+    }
 })
 
 app.listen(PORT, ()=>{
